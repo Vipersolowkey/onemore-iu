@@ -1,0 +1,44 @@
+.result {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.headline {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 108;
+}
+
+.headline .num {
+  font-size: var(--fs-2xl);
+  color: #8a5f0a;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: var(--s-3) var(--s-6);
+  margin: 0;
+}
+
+.stats dt {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.note {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,29 @@
+.json {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.jsonActions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.hash {
+  font-family: inherit;
+  font-variation-settings: 'wdth' 80;
+  color: var(--ink);
+}
+
+.code {
+  margin: 0;
+  padding: var(--s-4);
+  max-height: 280px;
+  overflow: auto;
+  background: var(--ink);
+  color: #d9dee6;
+  border-radius: var(--r-control);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}

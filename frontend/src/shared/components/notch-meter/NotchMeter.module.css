@@ -1,0 +1,78 @@
+.meter {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-size: var(--fs-3xl);
+  font-weight: 760;
+  font-variation-settings: 'wdth' 112;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.unit {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+
+.caption {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.bound strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.areaBound {
+  color: var(--ink-3);
+}
+
+/* A pattern edge: a baseline with V-notches cut into it. */
+.track {
+  --gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: var(--gap);
+  height: 22px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+  max-width: 720px;
+}
+
+.notch {
+  position: relative;
+  align-self: end;
+  height: 12px;
+  background: var(--rule);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: background-color 240ms var(--ease);
+}
+
+.notch[data-filled] {
+  height: 18px;
+  background: var(--indigo);
+}
+
+/* Reference position (the other layout in a comparison) is marked in chalk. */
+.notch[data-ref] {
+  height: 18px;
+  background: var(--chalk);
+}

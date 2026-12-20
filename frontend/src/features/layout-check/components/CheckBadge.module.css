@@ -1,0 +1,21 @@
+.badge {
+  display: inline-flex;
+  gap: 3px;
+  padding: 1px var(--s-2);
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--table);
+  color: var(--ink-2);
+}
+
+.badge[data-tone='ok'] {
+  background: var(--thread-tint);
+  color: var(--thread);
+}
+
+.badge[data-tone='bad'] {
+  background: var(--selvedge-tint);
+  color: var(--selvedge);
+}

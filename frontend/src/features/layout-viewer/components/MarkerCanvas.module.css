@@ -1,0 +1,172 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--table);
+  border-radius: var(--r-panel);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.wrap:active {
+  cursor: grabbing;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fabric {
+  fill: var(--fabric);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+/* Woven-edge look: a solid band with the red selvedge thread. */
+.selvedge {
+  fill: var(--sheet);
+  stroke: var(--selvedge);
+  stroke-width: 1.5px;
+  stroke-dasharray: 10 4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.75;
+}
+
+.pieces > * {
+  fill-opacity: 0.82;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transition: opacity 120ms var(--ease);
+}
+
+.pieces > *:hover {
+  fill-opacity: 1;
+}
+
+.pieces[data-dim] > * {
+  opacity: 0.22;
+}
+
+.pieces > .flagged {
+  fill: var(--selvedge-tint);
+  fill-opacity: 1;
+  stroke: var(--selvedge);
+  stroke-width: 2;
+}
+
+.muted .pieces > * {
+  fill: var(--rule);
+  stroke: var(--rule-strong);
+  fill-opacity: 1;
+}
+
+.overlay path {
+  stroke: #a77a12;
+  stroke-width: 1.2;
+}
+
+.marker circle {
+  fill: none;
+  stroke: var(--selvedge);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.marker .markerDot {
+  fill: var(--selvedge);
+  stroke: none;
+}
+
+.rulers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rulers line {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.rulers text {
+  fill: var(--ink-2);
+  font-size: 10.5px;
+  font-variation-settings: 'wdth' 75;
+  font-variant-numeric: tabular-nums;
+}
+
+.rulers .unit {
+  fill: var(--ink-3);
+}
+
+.tools {
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  display: flex;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-control);
+  overflow: hidden;
+  cursor: default;
+}
+
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.tools button + button {
+  border-left: 1px solid var(--rule);
+}
+
+.tools button:hover {
+  background: var(--table);
+  color: var(--ink);
+}
+
+.tools svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tip {
+  position: fixed;
+  z-index: 50;
+  display: grid;
+  gap: 1px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--r-control);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  box-shadow: var(--shadow-pop);
+}
+
+.tip strong {
+  font-weight: 650;
+  font-size: var(--fs-sm);
+}
+
+.tipMuted {
+  color: rgb(255 255 255 / 0.65);
+}
+
+.tipBad {
+  color: #ffb4a8;
+}

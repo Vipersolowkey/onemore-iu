@@ -1,0 +1,37 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.status[data-tone='ok'] .dot {
+  background: var(--thread);
+}
+
+.status[data-tone='down'] .dot {
+  background: var(--selvedge);
+}
+
+.status[data-tone='mock'] .dot {
+  background: var(--chalk);
+}
+
+.status[data-tone='wait'] .dot {
+  animation: pulse 1.2s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}

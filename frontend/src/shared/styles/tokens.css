@@ -1,0 +1,62 @@
+/*
+ * ONE MORE design tokens.
+ * Source of the palette: the cutting room. Marker paper, denim indigo,
+ * the red line of a selvedge edge, tailor's chalk.
+ */
+:root {
+  /* Surfaces */
+  --paper: #f3f5f2; /* marker paper, the app background */
+  --sheet: #ffffff; /* panels */
+  --table: #e9ece7; /* cutting table, under the fabric */
+  --fabric: #fbfcfa; /* the fabric itself */
+  --grid: #dde2dc; /* marker paper grid */
+
+  /* Ink */
+  --ink: #1a2230;
+  --ink-2: #4b5666;
+  --ink-3: #7c8694;
+  --rule: #d5dad3;
+  --rule-strong: #b9c0b7;
+
+  /* Roles */
+  --indigo: #25407a; /* primary action, denim */
+  --indigo-hover: #1c3364;
+  --indigo-tint: #e4e9f3;
+  --selvedge: #b8352b; /* violations, the red selvedge line */
+  --selvedge-tint: #f7e4e1;
+  --chalk: #e3b23c; /* selection, tailor's chalk */
+  --chalk-tint: #faf0d6;
+  --thread: #2f7a59; /* valid / done */
+  --thread-tint: #e0efe7;
+
+  /* Type */
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3.25rem;
+
+  /* Space (4 px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* Radii follow hierarchy: controls are soft, the fabric stays square-ish. */
+  --r-control: 6px;
+  --r-panel: 10px;
+  --r-fabric: 2px;
+
+  --shadow-pop: 0 10px 30px -12px rgb(26 34 48 / 0.35), 0 2px 6px rgb(26 34 48 / 0.08);
+  --focus: 0 0 0 2px var(--sheet), 0 0 0 4px var(--indigo);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --rail: 312px;
+  --header: 56px;
+}

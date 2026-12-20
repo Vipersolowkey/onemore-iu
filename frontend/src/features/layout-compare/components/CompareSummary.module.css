@@ -1,0 +1,22 @@
+.delta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-5);
+  padding: var(--s-3) var(--s-4);
+  border-left: 3px solid var(--rule-strong);
+  background: var(--sheet);
+  border-radius: 0 var(--r-control) var(--r-control) 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.delta strong {
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+
+.delta[data-tone='a'],
+.delta[data-tone='b'] {
+  border-left-color: var(--indigo);
+}

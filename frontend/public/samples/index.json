@@ -1,0 +1,9 @@
+[
+  { "file": "set_000000.json", "label": "set_000000", "note": "6 loại, 12 mảnh mỗi bộ" },
+  { "file": "set_000001.json", "label": "set_000001", "note": "10 loại, 19 mảnh mỗi bộ" },
+  { "file": "set_000002.json", "label": "set_000002", "note": "14 loại, 26 mảnh mỗi bộ" },
+  { "file": "set_000127.json", "label": "set_000127", "note": "16 loại, 40 mảnh mỗi bộ" },
+  { "file": "set_000999.json", "label": "set_000999", "note": "12 loại, 18 mảnh mỗi bộ" },
+  { "file": "de-bai-vi-du.json", "label": "Ví dụ trong đề", "note": "2 chữ nhật và 1 hình tròn" },
+  { "file": "hinh-tron-va-chu-l.json", "label": "Hình tròn và chữ L", "note": "Test tổng hợp, có hình tròn" }
+]

@@ -1,0 +1,51 @@
+.range {
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--fs-sm);
+}
+
+.range input {
+  width: 100%;
+  accent-color: var(--indigo);
+}
+
+.rangeScale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.job {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-control);
+}
+
+.jobHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  font-weight: 560;
+}
+
+.thread {
+  height: 3px;
+  background: var(--table);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.thread span {
+  display: block;
+  height: 100%;
+  background: var(--indigo);
+  transform-origin: left;
+  transition: transform 400ms var(--ease);
+}
+
+.job[data-status='failed'] .thread span {
+  background: var(--selvedge);
+}

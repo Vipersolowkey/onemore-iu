@@ -1,0 +1,31 @@
+.zone {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4);
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--r-panel);
+  background: var(--sheet);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    border-color 120ms var(--ease),
+    background-color 120ms var(--ease);
+}
+
+.zone:hover {
+  border-color: var(--ink-3);
+}
+
+.zone:focus-within {
+  box-shadow: var(--focus);
+}
+
+.over {
+  border-color: var(--indigo);
+  background: var(--indigo-tint);
+}
+
+.compact {
+  padding: var(--s-3);
+}

@@ -1,0 +1,68 @@
+# Hợp đồng API giữa web và backend (v1)
+
+Web gọi backend qua tiền tố `/api/v1`. Mọi body là JSON UTF-8.
+Khi chạy dev, Vite chuyển `/api` sang `http://127.0.0.1:8000`, nên backend **không cần bật CORS** lúc dev.
+Kiểu TypeScript tương ứng nằm ở `frontend/src/features/solver-job/api/types.ts`. Đổi gì ở đây thì đổi cả ở đó.
+
+## Kiểu dữ liệu dùng chung
+
+`Instance` và `Placement` giữ **đúng định dạng của đề thi**, không đổi tên trường:
+
+```jsonc
+// Instance: chính là file đầu vào của đề
+{ "L": 6000, "W": 1500, "pieces": [
+  { "id": "R1", "quantity": 2, "vertices": [[0,0],[60,0],[60,80],[0,80]] },
+  { "id": "C1", "quantity": 1, "radius": 50 } ] }
+
+// Placement: một phần tử trong "placements" của file nộp bài
+{ "set_id": 1, "piece_id": "R1", "vertices": [[x,y], ...] }   // đa giác
+{ "set_id": 1, "piece_id": "C1", "center": [x, y] }            // hình tròn
+```
+
+`Job`:
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `job_id` | string | |
+| `status` | `"queued" \| "running" \| "succeeded" \| "failed"` | |
+| `mode` | `"baseline" \| "optimized"` | |
+| `label` | string, tuỳ chọn | Tên file đầu vào, hiện trong lịch sử |
+| `created_at`, `started_at`, `finished_at` | ISO 8601 hoặc `null` | |
+| `progress` | 0..1 hoặc `null` | Không bắt buộc; nếu không có, web tự ước lượng theo thời gian |
+| `best_n` | int hoặc `null` | Số bộ tốt nhất hiện tại khi đang chạy (không bắt buộc) |
+| `metrics` | object hoặc `null` | Có khi `succeeded`: `{ n, wa, utilization, runtime_s, valid, upper_bound? }` |
+| `error` | string hoặc `null` | Có khi `failed`; câu ngắn, người dùng đọc hiểu được |
+| `solver_version` | string, tuỳ chọn | |
+
+## Endpoint
+
+### `GET /api/v1/health`
+`200 {"status": "ok", "solver_version": "0.3.1"}`. Web gọi 15 giây một lần để hiện chấm trạng thái máy chủ.
+
+### `POST /api/v1/jobs`
+```json
+{ "instance": { ... }, "mode": "optimized", "time_limit_s": 60, "seed": 1, "label": "set_000002.json" }
+```
+Trả `201` hoặc `200` kèm `Job` có `status: "queued"`.
+- `time_limit_s` nằm trong khoảng 5–120. Backend nên kill tiến trình CLI khi quá hạn và trả về nghiệm hợp lệ tốt nhất đã lưu.
+- Nếu input sai, trả `422 {"detail": "mô tả lỗi"}`. Web hiện nguyên chuỗi `detail`.
+
+### `GET /api/v1/jobs/{job_id}`
+Trả `Job`. Web hỏi lại 0,7 giây một lần khi job còn ở trạng thái `queued` hoặc `running`.
+Không có job thì trả `404 {"detail": "..."}`.
+
+### `GET /api/v1/jobs/{job_id}/placements`
+Trả `200 {"placements": [...]}` khi job đã `succeeded`; nếu chưa xong thì trả `409`.
+Nên in tọa độ với ít nhất 9 chữ số thập phân.
+
+### `GET /api/v1/jobs`
+Danh sách `Job`, job mới nhất đứng đầu. Không bắt buộc ở bản đầu.
+
+## Phần web tự làm, backend không cần làm
+
+- Kiểm tra hình học (khe 1 mm, biên, phép quay và dời, định mức từng bộ) chạy ngay trong trình duyệt bằng Web Worker. Backend vẫn nên tự kiểm tra trước khi ghi file, và trả `metrics.valid`.
+- Tính n, WA, tỉ lệ sử dụng vải, cận trên và phần ONE MORE LIFE (phụ kiện từ vải dư).
+
+## Chưa chốt (bàn khi làm mobile)
+
+- `/api/v1/remnants`: kho mảnh vải dư lưu SQLite, dùng cho app Android.
