@@ -1,6 +1,16 @@
-# ONE MORE
+# ONE MORE — web giác sơ đồ cắt vải
 
-Giác sơ đồ cắt vải cho IT Hackathon 2026: xếp được nhiều bộ rập hoàn chỉnh nhất trên tấm vải 6000 × 1500 mm.
+**Đây là code sản phẩm đang chạy.** Giao diện viết bằng React + TypeScript; backend và solver viết bằng Python. Khi chọn **Tối ưu**, web gửi JSON rập qua API, backend xếp rập, kiểm nghiệm và trả sơ đồ để hiển thị/tải xuống.
+
+| Muốn tìm | Mở file/thư mục |
+| --- | --- |
+| Màn hình web | [`frontend/src/pages/workspace/`](frontend/src/pages/workspace/) |
+| Nút “Chạy solver” | [`frontend/src/features/solver-job/components/SolverPanel.tsx`](frontend/src/features/solver-job/components/SolverPanel.tsx) |
+| Code khởi động React | [`frontend/src/main.tsx`](frontend/src/main.tsx), [`frontend/src/app/App.tsx`](frontend/src/app/App.tsx) |
+| API và hàng đợi job | [`backend/app/main.py`](backend/app/main.py), [`backend/app/jobs.py`](backend/app/jobs.py) |
+| **Solver Python đang dùng** | [`backend/solver/one_more/`](backend/solver/one_more/) — `dynamic.py` xếp rập, `engine.py` tính hình học, `adapter.py` nối vào web |
+| Solver đối chứng đơn giản | [`backend/solver/baseline.py`](backend/solver/baseline.py) — chỉ dùng khi chọn **Cơ sở** |
+| Quy tắc API | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) |
 
 ```
 frontend/   web React + TypeScript + Vite
@@ -9,24 +19,50 @@ docs/       tài liệu dùng chung, gồm hợp đồng API giữa hai bên
 .github/    CI
 ```
 
-## Chạy
+## Chạy trên Windows
 
-Frontend cần Node 22 trở lên. Chế độ mặc định dùng backend Python thật.
+Cần Python và Node.js 22 trở lên. Mở **hai terminal** tại thư mục repo này.
 
-```bash
-cd frontend
-npm install
-cp .env.example .env.local   # chỉ lần đầu
-npm run dev                  # http://localhost:5173
+Terminal 1 — backend Python:
+
+```powershell
+cd backend
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+Terminal 2 — giao diện React:
+
+```powershell
+cd frontend
+npm.cmd ci
+Copy-Item .env.example .env.local
+npm.cmd run dev
+```
+
+Mở <http://127.0.0.1:5173/>. File `.env.example` đã chọn API Python thật (`VITE_API_MODE=http`). Trên máy hiện tại đã có `.env.local` cục bộ. Chọn một file JSON BTC, chọn **Tối ưu**, rồi bấm **Chạy solver**.
+
+## Đã kiểm
+
+- Backend: `python -m pytest -q` → **26 bài test qua**, gồm job thật với đa giác và hình tròn.
+- Frontend: `npm.cmd test`, `npm.cmd run lint`, `npm.cmd run format:check`, `npm.cmd run build` → đều qua; bản build nằm trong `frontend/dist/`.
+- HTTP qua proxy web với file BTC `set_000292.json`: **13 bộ, 286 mảnh, 76,74% dùng vải**, checker nội bộ báo hợp lệ. Đây là kiểm tra tích hợp; checker chính thức BTC chưa xác nhận lượt này.
+
+## Lưu ý về điểm số
+
+Solver hiện dùng bốn góc xoay và chưa được chứng minh là tối ưu trên hidden test. Mốc 82,64% do Lattice cũ đạt trên **một đề riêng**, không phải điểm chung của bản web. Chế độ **Cơ sở** là thuật toán đơn giản để so sánh, không dùng làm kết quả thi.
 
 Trước khi push:
 
 ```bash
-npm run format:check && npm run lint && npm test && npm run build
+npm.cmd run format:check
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
 ```
 
-Backend: xem [backend/README.md](backend/README.md).
+Chi tiết backend: [backend/README.md](backend/README.md).
 
 ## Làm việc chung
 

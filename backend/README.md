@@ -87,7 +87,7 @@ app/
   jobs.py      job queue, running the solver, saving files
 solver/
   cli.py       command line entry point
-  solver.py    baseline shelf algorithm
+  baseline.py  simple comparison algorithm
   one_more/    optimized Dynamic solver and web adapter
   checker.py   geometry checks and upper bound
 tests/         API and checker tests
@@ -101,7 +101,7 @@ The solver also runs without the server:
 python -m solver.cli input.json placements.json
 ```
 
-The built-in CLI uses `one_more/` for `mode=optimized` and `solver.py` for `mode=baseline`. To replace the CLI, set `SOLVER_CMD` to your own program (use `/` in paths). The server calls it like this:
+The built-in CLI uses `one_more/` for `mode=optimized` and `baseline.py` for `mode=baseline`. To replace the CLI, set `SOLVER_CMD` to your own program (use `/` in paths). The server calls it like this:
 
 ```
 <SOLVER_CMD> input.json output.json --time-limit 58 --mode optimized --seed 1

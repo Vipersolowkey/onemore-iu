@@ -4,7 +4,7 @@ Xếp hộp bao của từng mảnh thành cột, chỉ xoay 90° khi mảnh cao
 """
 import time
 
-VERSION = "one-more-dynamic-3mm-1"
+VERSION = "baseline-shelf-1"
 GAP = 1.001
 MAX_PIECES = 20000
 

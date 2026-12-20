@@ -5,7 +5,7 @@ import os
 import time
 from pathlib import Path
 
-from .solver import solve
+from .baseline import solve
 from .one_more.adapter import solve_job
 
 
