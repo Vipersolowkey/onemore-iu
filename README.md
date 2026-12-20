@@ -11,7 +11,7 @@ docs/       tài liệu dùng chung, gồm hợp đồng API giữa hai bên
 
 ## Chạy
 
-Frontend cần Node 22 trở lên. Không cần backend, mặc định chạy giả lập.
+Frontend cần Node 22 trở lên. Chế độ mặc định dùng backend Python thật.
 
 ```bash
 cd frontend

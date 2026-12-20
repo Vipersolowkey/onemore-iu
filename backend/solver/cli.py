@@ -3,8 +3,10 @@ import argparse
 import json
 import os
 import time
+from pathlib import Path
 
 from .solver import solve
+from .one_more.adapter import solve_job
 
 
 def write_placements(path: str, placements: list) -> None:
@@ -19,14 +21,16 @@ def main():
     parser.add_argument("input")
     parser.add_argument("output")
     parser.add_argument("--time-limit", type=float, default=110)
-    parser.add_argument("--mode", default="baseline")  # bộ giải tạm bỏ qua mode
+    parser.add_argument("--mode", choices=("baseline", "optimized"), default="optimized")
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args()
     deadline = time.monotonic() + args.time_limit
     with open(args.input, encoding="utf-8") as f:
         instance = json.load(f)
-    # Bộ giải thật nên gọi write_placements mỗi khi tìm được nghiệm tốt hơn.
-    write_placements(args.output, solve(instance, deadline, args.seed))
+    if args.mode == "optimized":
+        solve_job(instance, Path(args.output), args.time_limit, args.seed)
+    else:
+        write_placements(args.output, solve(instance, deadline, args.seed))
 
 
 if __name__ == "__main__":
