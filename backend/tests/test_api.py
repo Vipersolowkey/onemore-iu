@@ -76,6 +76,7 @@ def test_optimized_solver_flow(client):
     ]}, "mode": "optimized", "time_limit_s": 12}
     job = run(client, body)
     assert job["status"] == "succeeded", job
+    assert job["seed"] == 42
     assert job["metrics"]["valid"] and job["metrics"]["n"] >= 1
     rows = client.get(f"/api/v1/jobs/{job['job_id']}/placements").json()["placements"]
     assert sum("center" in row for row in rows) == job["metrics"]["n"]

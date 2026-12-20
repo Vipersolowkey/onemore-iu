@@ -41,9 +41,10 @@ Kiểu TypeScript tương ứng nằm ở `frontend/src/features/solver-job/api/
 
 ### `POST /api/v1/jobs`
 ```json
-{ "instance": { ... }, "mode": "optimized", "time_limit_s": 60, "seed": 1, "label": "set_000002.json" }
+{ "instance": { ... }, "mode": "optimized", "time_limit_s": 60, "seed": 42, "label": "set_000002.json" }
 ```
 Trả `201` hoặc `200` kèm `Job` có `status: "queued"`.
+- `seed` không gửi thì backend mặc định `42`, đúng cấu hình solver đã benchmark.
 - `time_limit_s` nằm trong khoảng 5–120. Backend nên kill tiến trình CLI khi quá hạn và trả về nghiệm hợp lệ tốt nhất đã lưu.
 - Nếu input sai, trả `422 {"detail": "mô tả lỗi"}`. Web hiện nguyên chuỗi `detail`.
 

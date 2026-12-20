@@ -22,7 +22,7 @@ def main():
     parser.add_argument("output")
     parser.add_argument("--time-limit", type=float, default=110)
     parser.add_argument("--mode", choices=("baseline", "optimized"), default="optimized")
-    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     deadline = time.monotonic() + args.time_limit
     with open(args.input, encoding="utf-8") as f:

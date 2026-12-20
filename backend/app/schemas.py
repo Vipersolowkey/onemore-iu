@@ -45,5 +45,5 @@ class JobRequest(Strict):
     instance: Instance
     mode: Literal["baseline", "optimized"] = "baseline"
     time_limit_s: float = Field(default=60, ge=5, le=120)
-    seed: int = 1
+    seed: int = 42
     label: str | None = Field(default=None, max_length=200)
