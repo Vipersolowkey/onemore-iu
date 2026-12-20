@@ -4,7 +4,7 @@ The API behind the ONE MORE web app. It receives a cutting problem (fabric size 
 
 Goal of the problem: fit as many complete sets of pieces as possible on one fabric sheet, with at least 1 mm between pieces.
 
-> **Status:** `optimized` runs the ONE MORE Dynamic solver (3 mm grid, no 400-piece cap) and validates each published layout. `baseline` retains the original shelf solver for comparison. The official BTC checker has the final say on competition results.
+> **Status:** `optimized` first builds a rectangle grid plus staggered circle rows when the input has one rectangle and one circle type. It then runs the ONE MORE Dynamic solver (3 mm grid, no 400-piece cap), retaining whichever valid layout has more complete sets. Other inputs use Dynamic alone. `baseline` retains the original shelf solver for comparison. The official BTC checker has the final say on competition results.
 
 ## Quick start
 

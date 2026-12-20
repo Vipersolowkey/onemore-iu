@@ -8,6 +8,7 @@ from pathlib import Path
 
 from solver.checker import validate
 
+from .analytic import rectangle_circle_layout
 from .dynamic import solve
 
 
@@ -40,6 +41,20 @@ def solve_job(instance: dict, output_path: Path, time_limit: float, seed: int) -
 
     # An empty layout is valid under the contest rules and survives a timeout.
     write_placements(output_path, [])
+    best_n = 0
+
+    def publish_final(final: list[dict]) -> None:
+        nonlocal best_n
+        report = validate(instance, final)
+        if report["valid"] and report["n"] > best_n:
+            write_placements(output_path, final)
+            best_n = report["n"]
+
+    # A geometry-specific construction can provide a strong starting layout.
+    # Dynamic remains free to improve it within the same time budget.
+    candidate = rectangle_circle_layout(instance)
+    if candidate:
+        publish_final(candidate)
 
     def publish(rows: list[dict]) -> None:
         final = []
@@ -52,9 +67,7 @@ def solve_job(instance: dict, output_path: Path, time_limit: float, seed: int) -
                               "center": center})
             else:
                 final.append(row)
-        report = validate(instance, final)
-        if report["valid"]:
-            write_placements(output_path, final)
+        publish_final(final)
 
     budget = time_limit - (time.monotonic() - started) - 1.0
     if budget <= 3:
