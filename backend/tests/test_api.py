@@ -15,7 +15,7 @@ from app.main import create_app
 SAMPLE = {"instance": {"L": 6000, "W": 1500, "pieces": [
     {"id": "R1", "quantity": 2, "vertices": [[0, 0], [60, 0], [60, 80], [0, 80]]},
     {"id": "C1", "quantity": 1, "radius": 50},
-]}, "mode": "optimized", "time_limit_s": 60, "label": "de-bai-vi-du.json"}
+]}, "mode": "baseline", "time_limit_s": 60, "label": "de-bai-vi-du.json"}
 PLACEMENTS = [
     {"set_id": 1, "piece_id": "R1", "vertices": [[0, 0], [60, 0], [60, 80], [0, 80]]},
     {"set_id": 1, "piece_id": "R1", "vertices": [[180, 0], [180, 60], [100, 60], [100, 0]]},
@@ -67,6 +67,20 @@ def test_full_flow(client):
     assert metrics["wa"] == pytest.approx(9_000_000 - metrics["n"] * (9600 + math.pi * 2500))
     placements = client.get(f"/api/v1/jobs/{job['job_id']}/placements").json()["placements"]
     assert len(placements) == 3 * metrics["n"]
+
+
+def test_optimized_solver_flow(client):
+    body = {"instance": {"L": 300, "W": 200, "pieces": [
+        {"id": "R1", "quantity": 2, "vertices": [[0, 0], [60, 0], [60, 80], [0, 80]]},
+        {"id": "C1", "quantity": 1, "radius": 20},
+    ]}, "mode": "optimized", "time_limit_s": 12}
+    job = run(client, body)
+    assert job["status"] == "succeeded", job
+    assert job["seed"] == 42
+    assert job["metrics"]["valid"] and job["metrics"]["n"] >= 1
+    rows = client.get(f"/api/v1/jobs/{job['job_id']}/placements").json()["placements"]
+    assert sum("center" in row for row in rows) == job["metrics"]["n"]
+    assert len(rows) == 3 * job["metrics"]["n"]
 
 
 def test_list_is_newest_first(client):

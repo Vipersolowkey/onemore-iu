@@ -4,7 +4,7 @@ The API behind the ONE MORE web app. It receives a cutting problem (fabric size 
 
 Goal of the problem: fit as many complete sets of pieces as possible on one fabric sheet, with at least 1 mm between pieces.
 
-> **Status:** the API and the geometry checker work. The solver is a **temporary placeholder** that only lines up bounding boxes, so it places far fewer sets than possible. Do not use it for competition results.
+> **Status:** `optimized` first builds a rectangle grid plus staggered circle rows when the input has one rectangle and one circle type. It then runs the ONE MORE Dynamic solver (3 mm grid, no 400-piece cap), retaining whichever valid layout has more complete sets. Other inputs use Dynamic alone. `baseline` retains the original shelf solver for comparison. The official BTC checker has the final say on competition results.
 
 ## Quick start
 
@@ -87,7 +87,8 @@ app/
   jobs.py      job queue, running the solver, saving files
 solver/
   cli.py       command line entry point
-  solver.py    placement algorithm (temporary placeholder)
+  baseline.py  simple comparison algorithm
+  one_more/    optimized Dynamic solver and web adapter
   checker.py   geometry checks and upper bound
 tests/         API and checker tests
 ```
@@ -100,7 +101,7 @@ The solver also runs without the server:
 python -m solver.cli input.json placements.json
 ```
 
-To replace it, either edit `solver/solver.py`, or set `SOLVER_CMD` to your own program (use `/` in paths). The server calls it like this:
+The built-in CLI uses `one_more/` for `mode=optimized` and `baseline.py` for `mode=baseline`. To replace the CLI, set `SOLVER_CMD` to your own program (use `/` in paths). The server calls it like this:
 
 ```
 <SOLVER_CMD> input.json output.json --time-limit 58 --mode optimized --seed 1

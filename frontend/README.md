@@ -6,11 +6,11 @@ Giao diện cho kỹ thuật viên giác sơ đồ: mở bộ rập, chạy solv
 
 ```bash
 npm install
-cp .env.example .env.local   # mặc định VITE_API_MODE=mock, không cần backend
+cp .env.example .env.local   # mặc định VITE_API_MODE=http, cần backend Python
 npm run dev                  # http://localhost:5173
 ```
 
-Khi đã có backend FastAPI, đặt `VITE_API_MODE=http` trong `.env.local`. Dev server sẽ chuyển `/api` tới `BACKEND_URL` (mặc định `http://127.0.0.1:8000`). Hợp đồng API nằm ở [`docs/API_CONTRACT.md`](../docs/API_CONTRACT.md).
+Dev server chuyển `/api` tới `BACKEND_URL` (mặc định `http://127.0.0.1:8000`). Nếu chỉ cần demo giao diện không có backend, đổi `VITE_API_MODE=mock` trong `.env.local`. Hợp đồng API nằm ở [`docs/API_CONTRACT.md`](../docs/API_CONTRACT.md).
 
 | Lệnh             | Việc                               |
 | ---------------- | ---------------------------------- |

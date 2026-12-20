@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from solver.checker import area, upper_bound, validate
-from solver.solver import VERSION
+from solver.one_more import VERSION
 
 from .schemas import JobRequest
 
