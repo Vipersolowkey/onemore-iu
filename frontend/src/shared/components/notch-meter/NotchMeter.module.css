@@ -17,7 +17,7 @@
   gap: var(--s-2);
   font-size: var(--fs-3xl);
   font-weight: 760;
-  font-variation-settings: 'wdth' 112;
+  font-variation-settings: 'wdth' 100;
   line-height: 1;
   letter-spacing: -0.02em;
 }

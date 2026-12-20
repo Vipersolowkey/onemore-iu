@@ -7,7 +7,7 @@
 .headline {
   font-size: var(--fs-xl);
   font-weight: 700;
-  font-variation-settings: 'wdth' 108;
+  font-variation-settings: 'wdth' 100;
 }
 
 .headline .num {

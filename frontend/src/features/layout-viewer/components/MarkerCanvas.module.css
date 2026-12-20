@@ -100,7 +100,7 @@
 .rulers text {
   fill: var(--ink-2);
   font-size: 10.5px;
-  font-variation-settings: 'wdth' 75;
+  font-variation-settings: 'wdth' 100;
   font-variant-numeric: tabular-nums;
 }
 
