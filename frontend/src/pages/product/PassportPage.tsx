@@ -24,7 +24,8 @@ export function PassportPage() {
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [fit, setFit] = useState<{ id: string; value: number } | null>(null),
-    [query, setQuery] = useState('')
+    [query, setQuery] = useState(''),
+    [templateId, setTemplateId] = useState(ACCESSORY_TEMPLATES[0].id)
   async function reload() {
     try {
       setItems(await request<Row[]>('/remnants'))
@@ -71,8 +72,12 @@ export function PassportPage() {
     if (!item) return
     setBusy(true)
     try {
-      const r = await fillOffcutsInWorker({ L: item.length, W: item.width, pieces: [] }, [], ACCESSORY_TEMPLATES[0])
-      setFit({ id: item.id, value: r.products })
+      const r = await fillOffcutsInWorker(
+        { L: item.length, W: item.width, pieces: [] },
+        [],
+        ACCESSORY_TEMPLATES.find((t) => t.id === templateId)!,
+      )
+      setFit({ id: item.id + ':' + templateId, value: r.products })
     } catch (e) {
       setError(String(e))
     } finally {
@@ -170,11 +175,21 @@ export function PassportPage() {
                 <button disabled={item.status === 'used'} onClick={() => change('used')}>
                   Xác nhận đã dùng
                 </button>
+                <label>
+                  Mẫu phụ kiện
+                  <select value={templateId} onChange={(e) => setTemplateId(e.target.value)}>
+                    {ACCESSORY_TEMPLATES.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <button disabled={busy || item.status === 'used'} onClick={check}>
-                  Thử cắt bao thẻ
+                  Thử cắt phụ kiện
                 </button>
               </div>
-              {fit?.id === item.id && <p>{fit.value} bao thẻ hoàn chỉnh có thể xếp.</p>}
+              {fit?.id === item.id + ':' + templateId && <p>{fit.value} sản phẩm hoàn chỉnh có thể xếp.</p>}
               <p className={s.note}>QR dẫn về web hiện tại. Kích thước là vùng chữ nhật sử dụng được do người dùng xác nhận.</p>
             </div>
           )}

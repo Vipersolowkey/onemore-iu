@@ -75,5 +75,5 @@ Chi tiết backend: [backend/README.md](backend/README.md).
 
 - Impact: mô phỏng cùng lượng vải hoặc cùng nhu cầu từ hai sơ đồ hợp lệ.
 - X-Ray: thanh trượt so sánh, bản đồ vùng trống rời rạc và mã bộ mới.
-- LIFE Pro: thử sáu thứ tự phối hợp ba mẫu phụ kiện; xuất JSON riêng.
+- LIFE Pro: thử sáu thứ tự phối hợp ba mẫu phụ kiện, hỗ trợ mục tiêu giá trị ước tính; xuất JSON riêng.
 - Fabric Passport: đăng ký vùng chữ nhật đã đo, QR tra cứu, giữ chỗ, xác nhận sử dụng và thử cắt phụ kiện. Kho lưu SQLite, cần cấu hình URL máy chủ truy cập được khi quét QR trên điện thoại.

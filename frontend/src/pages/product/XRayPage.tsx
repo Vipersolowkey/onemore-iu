@@ -100,6 +100,20 @@ export function XRayPage() {
     br = b.check.state === 'done' ? b.check.report : null
   const ids = new Set(a.placements.map((p) => p.set_id))
   const extra = new Set(b.placements.filter((p) => !ids.has(p.set_id)).map((p) => p.set_id))
+  const byPiece = new Map<string, typeof a.placements>()
+  for (const piece of a.placements) {
+    const key = piece.set_id + ':' + piece.piece_id
+    byPiece.set(key, [...(byPiece.get(key) ?? []), piece])
+  }
+  let changed = 0
+  for (const piece of b.placements) {
+    const key = piece.set_id + ':' + piece.piece_id
+    const candidates = byPiece.get(key) ?? []
+    const signature = JSON.stringify('vertices' in piece ? piece.vertices : piece.center)
+    const index = candidates.findIndex((old) => JSON.stringify('vertices' in old ? old.vertices : old.center) === signature)
+    if (index >= 0) candidates.splice(index, 1)
+    else if (!extra.has(piece.set_id)) changed++
+  }
   return (
     <div className={s.page}>
       <h1>Fabric X-Ray</h1>
@@ -159,6 +173,7 @@ export function XRayPage() {
             Chênh lệch<strong>{ar && br ? br.n - ar.n : '…'} bộ</strong>
           </div>
         </div>
+        <p>Vị trí không trùng khớp trong các mã bộ chung: {changed} mảnh. Đếm theo tọa độ đầu ra.</p>
         <p className={s.note}>
           Ô vàng thể hiện vùng trống bảo thủ theo lưới, không phải chứng nhận rập mới vừa. Mã bộ mới là chỉ dấu trực quan; không
           xác định lịch sử di chuyển solver.
