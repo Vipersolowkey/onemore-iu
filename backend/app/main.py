@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse
 
 from .jobs import BACKEND_DIR, JobStore
 from .schemas import JobRequest
+from .remnants import remnant_router
 
 
 def create_app(data_dir: Path | None = None, solver_cmd: str | None = None) -> FastAPI:
@@ -19,13 +20,15 @@ def create_app(data_dir: Path | None = None, solver_cmd: str | None = None) -> F
         allow_origins=os.getenv(
             "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
         ).split(","),
-        allow_methods=["GET", "POST"],
+        allow_methods=["GET", "POST", "PATCH"],
         allow_headers=["*"],
     )
     store = JobStore(
         data_dir or Path(os.getenv("DATA_DIR", BACKEND_DIR / "data")),
         solver_cmd or os.getenv("SOLVER_CMD"),
     )
+
+    app.include_router(remnant_router(store.root / "remnants.sqlite3"))
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request: Request, exc: RequestValidationError):

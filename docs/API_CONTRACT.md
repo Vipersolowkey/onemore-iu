@@ -64,6 +64,10 @@ Danh sách `Job`, job mới nhất đứng đầu. Không bắt buộc ở bản
 - Kiểm tra hình học (khe 1 mm, biên, phép quay và dời, định mức từng bộ) chạy ngay trong trình duyệt bằng Web Worker. Backend vẫn nên tự kiểm tra trước khi ghi file, và trả `metrics.valid`.
 - Tính n, WA, tỉ lệ sử dụng vải, cận trên và phần ONE MORE LIFE (phụ kiện từ vải dư).
 
-## Chưa chốt (bàn khi làm mobile)
+## Kho vải dư (Digital Fabric Passport)
 
-- `/api/v1/remnants`: kho mảnh vải dư lưu SQLite, dùng cho app Android.
+- GET /api/v1/remnants: danh sách hồ sơ.
+- POST /api/v1/remnants: tạo hồ sơ, gồm name, material, color, location, length, width, source.
+- GET /api/v1/remnants/{id}: tra cứu theo mã QR.
+- PATCH /api/v1/remnants/{id}: cập nhật status (available, reserved, used). used là trạng thái cuối.
+- length/width là kích thước vùng chữ nhật đo xác nhận (mm), lưu SQLite cùng thư mục DATA_DIR. Không sửa placements hay điểm thi.
